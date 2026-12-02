@@ -1,37 +1,58 @@
-# 🖼️ NFT Marketplace
+# NFT Marketplace
 
-**NFT Marketplace** is a responsive platform for buying and selling Non-Fungible Tokens (NFTs), built during an internship to demonstrate full-stack capabilities and third-party integrations.
+A responsive NFT marketplace front end built with React during my Frontend Simplified internship. Static UI was turned into a data-driven app: every section loads from a REST API, shows skeleton loaders while it waits, and links through to author and item pages.
 
-## 🚀 Features
+**Live demo:** https://makram-internship.vercel.app
 
-- 🔐 **Secure Authentication** – User login and registration powered by Firebase Auth.
-- 🖼️ **Dynamic NFT Display** – Carousels and grid layouts using **React Slick** for showcasing assets.
-- 🔄 **Real-Time Updates** – Live data sync via **Firebase Realtime Database**.
-- 🎨 **Interactive Animations** – Smooth scroll-based animations with **AOS (Animate On Scroll)**.
-- 🌐 **API Integration** – Efficient API calls with **Axios** for data operations.
-- 📱 **Responsive UI** – Fully adaptive layout for mobile, tablet, and desktop devices.
+![Screenshot of NFT Marketplace](./NFT-Marketplace.png)
 
-## 🧰 Tech Stack
+## Features
 
-| Category        | Technologies                        |
-|----------------|-------------------------------------|
-| **Frontend**    | React, React Router DOM, AOS        |
-| **Backend**     | Firebase (Auth & Realtime Database) |
-| **Networking**  | Axios                               |
-| **Styling**     | CSS Modules / Styled Components / AOS |
-| **Carousel**    | React Slick, Slick Carousel         |
+- Home page with Hot Collections and New Items carousels (react-owl-carousel), Top Sellers, and Browse by Category
+- Live countdown timers on items with an expiry date
+- Explore page with "Load more" and sorting by price or likes
+- Author pages and item detail pages from dynamic routes
+- Skeleton loading states on every data-driven section
+- Scroll animations with AOS
 
-## 📸 Screenshots
+## Tech stack
 
-<!-- Optional: Add images here -->
-![Screenshot 1](./NFT-Marketplace.png)
+React 17, React Router 6, Create React App (`react-scripts` 5), Axios, react-owl-carousel, AOS, Bootstrap-based template CSS.
 
-## 📦 Installation
+Data comes from Cloud Functions endpoints at `https://us-central1-nft-cloud-functions.cloudfunctions.net/` (`hotCollections`, `newItems`, `topSellers`, `explore`, `authors`, `itemDetails`). No API key or environment variables are needed.
 
-To run this project locally:
+## Getting started
+
+Requires Node.js 18+.
 
 ```bash
-git clone https://github.com/pharaohmak/NFT-Marketplace.git
-cd NFT-Marketplace
+git clone https://github.com/findmakram/nft-marketplace.git
+cd nft-marketplace
 npm install
 npm start
+```
+
+## Scripts
+
+| Script | Description |
+| --- | --- |
+| `npm start` | Start the dev server at http://localhost:3000 |
+| `npm test` | Run tests in watch mode |
+| `npm run build` | Production build in `build/` |
+
+## Project structure
+
+```
+src/pages/            Home, Explore, Author, ItemDetails
+src/components/home/  Landing, HotCollections, NewItems, TopSellers, BrowseByCategory
+src/components/explore/ Explore grid, filters and "Load more"
+src/components/author/  Author item grid
+src/components/UI/    CountdownTimer, Skeleton
+src/css/              Template styles, fonts and colour schemes
+```
+
+Image credits are listed in `image-credits.txt`.
+
+## Author
+
+Makram Ibrahim: [findmak.com](https://www.findmak.com) · [GitHub](https://github.com/findmakram) · [LinkedIn](https://www.linkedin.com/in/mak-ibrahim/)
